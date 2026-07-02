@@ -80,7 +80,14 @@ $request_uri = urlencode(strip_tags(urldecode($_SERVER['REQUEST_URI'])));
 <script>less = { env: "development" };</script>
 <script src="<?php echo $sysconf['template']['dir']; ?>/default/js/less.min.js"></script>
 -->
-<script src="<?php echo JWB;?>jquery.js"></script>
+<script src="<?php echo $sysconf['template']['dir'].DS.$sysconf['template']['theme']; ?>/js/jquery.min.js"></script>
+<script src="<?php echo JWB; ?>highlight.js"></script>
+<script src="<?php echo JWB; ?>fancywebsocket.js"></script>
+<script src="<?php echo JWB; ?>colorbox/jquery.colorbox-min.js"></script>
+<script src="<?php echo $sysconf['template']['dir'].DS.$sysconf['template']['theme']; ?>/js/jquery.jcarousel.min.js"></script>
+<script src="<?php echo $sysconf['template']['dir'].DS.$sysconf['template']['theme']; ?>/js/jquery.transit.min.js"></script>
+<script src="<?php echo $sysconf['template']['dir'].DS.$sysconf['template']['theme']; ?>/js/bootstrap.min.js"></script>
+<script src="<?php echo $sysconf['template']['dir'].DS.$sysconf['template']['theme']; ?>/js/custom.js"></script>
 <?php 
     if (isset($js)): 
         echo $js;

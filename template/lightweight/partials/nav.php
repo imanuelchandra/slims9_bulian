@@ -19,9 +19,38 @@
     <form class="language" name="langSelect" action="index.php" method="get">
       <label class="language-info" for="select_lang"><?php echo __('Select Language'); ?></label>
       <span class="custom-dropdown custom-dropdown--emerald custom-dropdown--small">
-        <select name="select_lang" id="select_lang" title="Change language of this site" onchange="document.langSelect.submit();" class="custom-dropdown__select custom-dropdown__select--emerald">
-          <?php echo $language_select; ?>
-        </select>
+      <?php
+              //$langstr = '';
+              $langstr ='<select name="select_lang" id="select_lang" title="Change language of this site" onchange="document.langSelect.submit();" class="custom-dropdown__select custom-dropdown__select--emerald">';
+              $current_lang = '';
+              $select_lang = isset($_COOKIE['select_lang'])?$_COOKIE['select_lang']:$sysconf['default_lang'];
+              // require_once(LANG . 'localisation.php');
+              foreach ($available_languages??[] AS $lang_index) {
+                $selected = null;
+                $lang_code = $lang_index[0];
+                $lang_name = $lang_index[1];
+                $code_arr = explode('_', $lang_code);
+                $code_flag = strtolower($code_arr[1]);
+                if ($lang_code == $select_lang) {
+                  $current_lang = [
+                    'name' => $lang_name,
+                    'code' => $code_flag
+                  ];
+                }
+              }
+            ?>
+       
+        <?php
+
+        //foreach ($current_lang??[] AS $lang) {
+        //var_dump($current_lang["code"]);
+          $langstr .='<option value="'.$current_lang['code'].'">'.$current_lang['name'].'</option>';
+        //}
+          
+
+          $langstr .='</select>';
+          echo $langstr;
+        ?>
       </span>
     </form>
   </div>
